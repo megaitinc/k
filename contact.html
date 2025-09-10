@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>King Service Group - Contact Us</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --dark-grey: #333333;
+            --light-grey: #f8f9fa;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary-gold);
+            color: var(--dark-grey);
+            padding: 4px 0;
+            font-size: 12px;
+        }
+        
+        .contact-info a {
+            color: var(--dark-grey);
+            text-decoration: none;
+            margin-right: 15px;
+            transition: color 0.3s;
+            font-size: 12px;
+        }
+        
+        .contact-info a:hover {
+            color: #000;
+        }
+        
+        .social-icons a {
+            color: var(--dark-grey);
+            margin-left: 10px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #000;
+        }
+        
+        /* Main Header */
+        .main-header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 3px 0;
+        }
+        
+        .navbar-brand .logo {
+            height: 50px;
+            transition: all 0.3s;
+        }
+        
+        .navbar-brand .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-grey) !important;
+            padding: 8px 15px !important;
+            position: relative;
+            margin: 0 5px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary-gold);
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+        
+        .nav-link.active {
+            font-weight: 600;
+        }
+        
+        .btn-quote {
+            background-color: var(--primary-gold);
+            color: #333;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-quote:hover {
+            background-color: #e6c200;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Mobile Contact Buttons */
+        .mobile-contact-buttons {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            justify-content: center;
+            z-index: 1000;
+            padding: 0 15px;
+        }
+        
+        .mobile-contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .mobile-contact-btn i {
+            margin-right: 5px;
+        }
+        
+        .mobile-call {
+            background-color: #28a745;
+        }
+        
+        .mobile-email {
+            background-color: #007bff;
+        }
+        
+        @media (max-width: 991.98px) {
+            .mobile-contact-buttons {
+                display: flex;
+            }
+            
+            .top-bar .contact-info,
+            .top-bar .social-icons {
+                display: none;
+            }
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 100px 0 60px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('sl/sl1.jpg') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 767.98px) {
+            .hero-section {
+                padding: 80px 0 40px;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        :root {
+            --primary-gold: #FFD700;
+            --dark-grey: #2c3e50;
+            --light-grey: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('s/3.jpg') no-repeat center center/cover;
+            color: white;
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+        
+        .contact-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            height: 100%;
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--primary-gold);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+        }
+        
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="contact-info d-flex">
+                        <a href="tel:305-221-2381"><i class="fas fa-phone-alt me-2"></i> (305) 221-2381</a>
+                        <a href="mailto:globalautocollision@yahoo.com"><i class="fas fa-envelope me-2"></i> globalautocollision@yahoo.com</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="social-icons d-flex justify-content-end">
+                        <a href="https://www.facebook.com/kingservicegroup" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.youtube.com/channel/kingservicegroup" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Contact Buttons (Visible only on mobile) -->
+    <div class="mobile-contact-buttons">
+        <a href="tel:305-221-2381" class="mobile-contact-btn mobile-call me-2">
+            <i class="fas fa-phone-alt"></i> Call Us
+        </a>
+        <a href="mailto:globalautocollision@yahoo.com" class="mobile-contact-btn mobile-email">
+            <i class="fas fa-envelope"></i> Email Us
+        </a>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="index.html">
+                    <img src="logo.png" alt="King Service Group" class="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="services.html">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="gallery.html">Gallery</a>
+                        </li>
+                        <li class="nav-item active">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                            <a href="contact.html" class="btn btn-quote">Get a Quote</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Contact Us</h1>
+            <p class="lead">Get in touch with our team today</p>
+        </div>
+    </section>
+
+    <!-- Contact Info -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="contact-card text-center h-100">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Our Location</h3>
+                        <p class="mb-4">10040 SW 39th Terrace<br>Miami, FL 33165<br>USA</p>
+                        <a href="https://maps.google.com?q=10040+SW+39th+Terrace+Miami+FL+33165" target="_blank" class="btn btn-outline-dark">View on Map</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="contact-card text-center h-100">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Phone</h3>
+                        <p class="mb-4">
+                            <a href="tel:305-221-2381" class="text-dark">(305) 221-2381</a>
+                        </p>
+                        <a href="tel:305-221-2381" class="btn btn-outline-dark">Call Now</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="contact-card text-center h-100">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p class="mb-4">
+                            <a href="mailto:globalautocollision@yahoo.com" class="text-dark">globalautocollision@yahoo.com</a>
+                        </p>
+                        <a href="mailto:globalautocollision@yahoo.com" class="btn btn-outline-dark">Send Email</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3592.216768726045!2d-80.3703039242198!3d25.79904267711274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9bf3d860a1b2d%3A0x8c1b9b9b9b9b9b9b9!2s10040%20SW%2039th%20Terrace%2C%20Miami%2C%20FL%2033165%2C%20USA!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" 
+                            width="100%" 
+                            height="450" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Business Hours Section Removed -->
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+                <!-- About Us -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-4">About Us</h5>
+                    <p>King Service Group is dedicated to turning your dreams into reality through exceptional construction and design services. With years of experience, we bring expertise, quality, and innovation to every project.</p>
+                </div>
+
+                <!-- Our Menu -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-4">Our Menu</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-white text-decoration-none">Services</a></li>
+                        <li class="mb-2"><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-4">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2 text-warning"></i>
+                            10040 SW 39th Terrace, Miami, FL 33165, USA
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone-alt me-2 text-warning"></i>
+                            <a href="tel:3052212381" class="text-white text-decoration-none">(305) 221-2381</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-2 text-warning"></i>
+                            <a href="mailto:globalautocollision@yahoo.com" class="text-white text-decoration-none">globalautocollision@yahoo.com</a>
+                        </li>
+                        <li class="mt-4">
+                            <p class="mb-2">We Accept:</p>
+                            <div class="d-flex">
+                                <i class="fab fa-cc-visa fa-2x me-2"></i>
+                                <i class="fab fa-cc-mastercard fa-2x me-2"></i>
+                                <i class="fab fa-cc-amex fa-2x me-2"></i>
+                                <i class="fab fa-cc-discover fa-2x"></i>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Google Map -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-4">Locate Us</h5>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3592.145922376749!2d-80.3948499245016!3d25.80300827735898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9c8b9a8b5b5a1%3A0x8f5c5e5e5e5e5e5e5!2s10040%20SW%2039th%20Terrace%2C%20Miami%2C%20FL%2033165%2C%20USA!5e0!3m2!1sen!2sus!4v1641234567890!5m2!1sen!2sus" 
+                                style="border:0;" allowfullscreen="" loading="lazy" class="rounded"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="row mt-4">
+                <div class="col-md-6 text-center text-md-start pt-3 border-top border-secondary">
+                    <p class="mb-0">&copy; 2025 King Service Group. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end pt-3 border-top border-secondary">
+                    <a href="https://megaitinc.com/" target="_blank" class="text-decoration-none text-white">
+                        <span class="me-2">Developed by</span>
+                        <img src="m.png" alt="Megait Inc." style="height: 20px; vertical-align: middle;">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+    </script>
+</body>
+</html>

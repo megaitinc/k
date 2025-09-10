@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>King Service Group - Services</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --dark-grey: #333333;
+            --light-grey: #f8f9fa;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary-gold);
+            color: var(--dark-grey);
+            padding: 4px 0;
+            font-size: 12px;
+        }
+        
+        .contact-info a {
+            color: var(--dark-grey);
+            text-decoration: none;
+            margin-right: 15px;
+            transition: color 0.3s;
+            font-size: 12px;
+        }
+        
+        .contact-info a:hover {
+            color: #000;
+        }
+        
+        .social-icons a {
+            color: var(--dark-grey);
+            margin-left: 10px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #000;
+        }
+        
+        /* Main Header */
+        .main-header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 3px 0;
+        }
+        
+        .navbar-brand .logo {
+            height: 50px;
+            transition: all 0.3s;
+        }
+        
+        .navbar-brand .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-grey) !important;
+            padding: 8px 15px !important;
+            position: relative;
+            margin: 0 5px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary-gold);
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+        
+        .nav-link.active {
+            font-weight: 600;
+        }
+        
+        .btn-quote {
+            background-color: var(--primary-gold);
+            color: #333;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-quote:hover {
+            background-color: #e6c200;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Mobile Contact Buttons */
+        .mobile-contact-buttons {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            justify-content: center;
+            z-index: 1000;
+            padding: 0 15px;
+        }
+        
+        .mobile-contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .mobile-contact-btn i {
+            margin-right: 5px;
+        }
+        
+        .mobile-call {
+            background-color: #28a745;
+        }
+        
+        .mobile-email {
+            background-color: #007bff;
+        }
+        
+        @media (max-width: 991.98px) {
+            .mobile-contact-buttons {
+                display: flex;
+            }
+            
+            .top-bar .contact-info,
+            .top-bar .social-icons {
+                display: none;
+            }
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding: 100px 0 60px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('sl/sl1.jpg') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 767.98px) {
+            .hero-section {
+                padding: 80px 0 40px;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        :root {
+            --primary-gold: #FFD700;
+            --dark-grey: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: var(--dark-grey);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('s/1.jpg');
+            background-size: cover;
+            padding: 150px 0 100px;
+            color: white;
+            position: relative;
+        }
+        
+        .service-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .service-img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover .service-img {
+            transform: scale(1.05);
+        }
+        
+        .service-card h3 {
+            color: var(--dark-grey);
+            margin: 20px 0 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .service-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+        
+        .service-card:hover h3::after {
+            width: 100%;
+        }
+        
+        .btn-gold {
+            background: var(--primary-gold);
+            color: var(--dark-grey);
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+        
+        .section-title {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+        
+        .section-title h2 {
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: var(--primary-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .icon-box {
+            background: var(--primary-gold);
+            color: white;
+            transform: rotate(360deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="contact-info d-flex">
+                        <a href="tel:305-221-2381"><i class="fas fa-phone-alt me-2"></i> (305) 221-2381</a>
+                        <a href="mailto:globalautocollision@yahoo.com"><i class="fas fa-envelope me-2"></i> globalautocollision@yahoo.com</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="social-icons d-flex justify-content-end">
+                        <a href="https://www.facebook.com/kingservicegroup" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.youtube.com/channel/kingservicegroup" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Contact Buttons (Visible only on mobile) -->
+    <div class="mobile-contact-buttons">
+        <a href="tel:305-221-2381" class="mobile-contact-btn mobile-call me-2">
+            <i class="fas fa-phone-alt"></i> Call Us
+        </a>
+        <a href="mailto:globalautocollision@yahoo.com" class="mobile-contact-btn mobile-email">
+            <i class="fas fa-envelope"></i> Email Us
+        </a>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="index.html">
+                    <img src="logo.png" alt="King Service Group" class="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="services.html">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="gallery.html">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                            <a href="contact.html" class="btn btn-quote">Get a Quote</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Our Premium Services</h1>
+            <p class="lead mb-5">Transforming properties with excellence and precision</p>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-5" style="background: #f8f9fa;">
+        <div class="container py-5">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive solutions for all your property needs</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Service 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="service-card">
+                        <img src="s/gallery1.jpg" alt="Impact Windows" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-window-maximize"></i>
+                            </div>
+                            <h3>Impact Windows</h3>
+                            <p>Superior protection against extreme weather with our premium impact-resistant windows.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <img src="s/gallery2.jpg" alt="Demolition" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-hammer"></i>
+                            </div>
+                            <h3>Demolition</h3>
+                            <p>Professional demolition services with complete site preparation and cleanup.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <img src="s/gallery3.jpg" alt="Glass Replacement" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-glass-whiskey"></i>
+                            </div>
+                            <h3>Glass Replacement</h3>
+                            <p>Fast and reliable glass replacement with premium materials and expert installation.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <img src="s/gallery4.jpg" alt="Painting Services" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3>Painting Services</h3>
+                            <p>Transform your space with professional painting services for both residential and commercial properties.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <img src="s/gallery5.jpg" alt="Pressure Cleaning" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-shower"></i>
+                            </div>
+                            <h3>Pressure Cleaning</h3>
+                            <p>Restore the beauty of your property with our professional pressure cleaning services.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-card">
+                        <img src="s/gallery6.jpg" alt="Construction Cleanup" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-broom"></i>
+                            </div>
+                            <h3>Construction Cleanup</h3>
+                            <p>Thorough post-construction cleanup to leave your property spotless and ready to use.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 7 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-card">
+                        <img src="s/gallery7.jpg" alt="High-Rise Maintenance" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h3>High-Rise Maintenance</h3>
+                            <p>Specialized maintenance services for high-rise buildings of all sizes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 8 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
+                    <div class="service-card">
+                        <img src="s/gallery8.jpg" alt="Fence Repair" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-fence"></i>
+                            </div>
+                            <h3>Fence Repair</h3>
+                            <p>Professional fence repair and installation services to enhance your property's security and appearance.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 9 - Antique Door Restoration -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="800">
+                    <div class="service-card">
+                        <img src="s/gallery9.jpg" alt="Antique Door Restoration" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-door-open"></i>
+                            </div>
+                            <h3>Antique Door Restoration</h3>
+                            <p>Expert restoration of antique doors to their former glory, preserving their historical charm and character.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 10 - Wood Restoration -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="900">
+                    <div class="service-card">
+                        <img src="s/gallery10.jpg" alt="Wood Restoration" class="service-img">
+                        <div class="p-4">
+                            <div class="icon-box">
+                                <i class="fas fa-tree"></i>
+                            </div>
+                            <h3>Wood Restoration</h3>
+                            <p>Professional wood restoration services to bring new life to your wooden surfaces, furniture, and structures.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- And More! Section -->
+                <div class="col-12 mt-5 text-center">
+                    <div class="p-5 rounded-3" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('s/gallery11.jpg') center/cover; color: white;">
+                        <h2 class="display-5 fw-bold mb-4">And More!</h2>
+                        <p class="lead mb-4">At King Service Group, our expertise extends beyond the services listed above. If you have a specific project in mind, don't hesitate to reach out. We're always ready to discuss new ideas and offer customized solutions to fit your needs.</p>
+                        <a href="contact.html" class="btn btn-warning btn-lg px-4">Get a Free Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 text-center bg-dark text-white">
+        <div class="container">
+            <h2 class="mb-4">Ready to Transform Your Property?</h2>
+            <p class="lead mb-4">Get in touch for a free consultation and quote.</p>
+            <a href="#contact" class="btn btn-gold">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+                <!-- About Us -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-4">About Us</h5>
+                    <p>King Service Group is dedicated to turning your dreams into reality through exceptional construction and design services. With years of experience, we bring expertise, quality, and innovation to every project.</p>
+                </div>
+
+                <!-- Our Menu -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-4">Our Menu</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-white text-decoration-none">Services</a></li>
+                        <li class="mb-2"><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+                        <li><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-4">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2 text-warning"></i>
+                            10040 SW 39th Terrace, Miami, FL 33165, USA
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone-alt me-2 text-warning"></i>
+                            <a href="tel:3052212381" class="text-white text-decoration-none">(305) 221-2381</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-2 text-warning"></i>
+                            <a href="mailto:globalautocollision@yahoo.com" class="text-white text-decoration-none">globalautocollision@yahoo.com</a>
+                        </li>
+                        <li class="mt-4">
+                            <p class="mb-2">We Accept:</p>
+                            <div class="d-flex">
+                                <i class="fab fa-cc-visa fa-2x me-2"></i>
+                                <i class="fab fa-cc-mastercard fa-2x me-2"></i>
+                                <i class="fab fa-cc-amex fa-2x me-2"></i>
+                                <i class="fab fa-cc-discover fa-2x"></i>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Google Map -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="text-uppercase fw-bold mb-4">Locate Us</h5>
+                    <div class="ratio ratio-16x9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3592.145922376749!2d-80.3948499245016!3d25.80300827735898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9c8b9a8b5b5a1%3A0x8f5c5e5e5e5e5e5e5!2s10040%20SW%2039th%20Terrace%2C%20Miami%2C%20FL%2033165%2C%20USA!5e0!3m2!1sen!2sus!4v1641234567890!5m2!1sen!2sus" 
+                                style="border:0;" allowfullscreen="" loading="lazy" class="rounded"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="row mt-4">
+                <div class="col-md-6 text-center text-md-start pt-3 border-top border-secondary">
+                    <p class="mb-0">&copy; 2025 King Service Group. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end pt-3 border-top border-secondary">
+                    <a href="https://megaitinc.com/" target="_blank" class="text-decoration-none text-white">
+                        <span class="me-2">Developed by</span>
+                        <img src="m.png" alt="Megait Inc." style="height: 20px; vertical-align: middle;">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+    </script>
+</body>
+</html>
